@@ -1,4 +1,4 @@
-import { DEFAULT_KOMI, LEVEL_VISITS, gtpToMove, isAiLevel, toGtpMoves, type AiMove, type MoveResponse } from '@hansu/shared'
+import { DEFAULT_KOMI, LEVEL_VISITS, gtpToPoint, isAiLevel, toGtpMoves, type MoveResponse } from '@hansu/shared'
 import type { AppDeps } from '../app'
 import { CLIENT_CLOSED, error, json, readJson } from '../http'
 import { chooseMove } from '../katago/strength'
@@ -32,12 +32,7 @@ export async function handleMove(req: Request, deps: AppDeps): Promise<Response>
       { signal: req.signal, priority: MOVE_PRIORITY },
     )
     const gtp = chooseMove(analysis, level, size.value, deps.random)
-    let move: AiMove = { pass: true }
-    if (gtp !== 'pass') {
-      const [x, y] = gtpToMove(gtp, size.value)
-      move = { pass: false, x, y }
-    }
-    const res: MoveResponse = { move }
+    const res: MoveResponse = { move: gtpToPoint(gtp, size.value) }
     return json(res)
   } catch (e) {
     if (req.signal.aborted) return error('요청이 취소되었습니다', CLIENT_CLOSED)

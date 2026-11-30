@@ -1,5 +1,5 @@
 import type { AiLevel } from '../ai/level'
-import type { BoardMove } from '../go/coords'
+import type { BoardMove, MovePoint } from '../go/coords'
 import type { BoardSize } from '../go/rules'
 
 /**
@@ -13,9 +13,6 @@ export interface MoveRequest {
   level: AiLevel
 }
 
-/** AI의 수. 패스면 좌표가 없다 */
-export type AiMove = { pass: true } | { pass: false; x: number; y: number }
-
 export interface MoveResponse {
-  move: AiMove
+  move: MovePoint
 }
