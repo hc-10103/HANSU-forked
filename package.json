@@ -2,12 +2,16 @@
   "name": "hansu",
   "private": true,
   "type": "module",
-  "workspaces": ["apps/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev:web": "bun run --filter '@hansu/web' dev",
     "dev:api": "bun run --filter '@hansu/api' dev",
     "build:web": "bun run --filter '@hansu/web' build",
     "typecheck": "bun run --filter '*' typecheck",
-    "test": "bun run --filter '*' test"
+    "test": "bun run --filter '*' test",
+    "katago:setup": "sh infra/katago/setup.sh"
   }
 }

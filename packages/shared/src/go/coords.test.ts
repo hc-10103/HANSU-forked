@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test'
-import { gtpToMove, indexToGtp, moveToGtp, toGtpMoves } from './coords'
+import { gtpToMove, gtpToPoint, indexToGtp, moveToGtp, toGtpMoves } from './coords'
 
 describe('GTP 좌표', () => {
   test('I 열을 건너뛴다', () => {
@@ -31,4 +31,9 @@ test('수순 → GTP 수 배열', () => {
     { x: 3, y: 15, player: 1 },
     { x: 0, y: 0, player: -1, pass: true },
   ], 19)).toEqual([['B', 'D4'], ['W', 'pass']])
+})
+
+test('GTP → MovePoint', () => {
+  expect(gtpToPoint('pass', 9)).toEqual({ pass: true })
+  expect(gtpToPoint('A9', 9)).toEqual({ pass: false, x: 0, y: 0 })
 })

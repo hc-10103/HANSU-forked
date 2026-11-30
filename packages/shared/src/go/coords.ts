@@ -45,3 +45,13 @@ export function playerToGtp(player: 1 | -1): GtpColor {
 export function toGtpMoves(moves: readonly BoardMove[], size: number): GtpMove[] {
   return moves.map((m) => [playerToGtp(m.player), m.pass ? 'pass' : moveToGtp(m.x, m.y, size)])
 }
+
+/** 판 위의 한 수. 패스면 좌표가 없다 (서버 응답에서 쓰는 모양) */
+export type MovePoint = { pass: true } | { pass: false; x: number; y: number }
+
+/** "D4" | "pass" → MovePoint */
+export function gtpToPoint(coord: string, size: number): MovePoint {
+  if (coord.toLowerCase() === 'pass') return { pass: true }
+  const [x, y] = gtpToMove(coord, size)
+  return { pass: false, x, y }
+}
