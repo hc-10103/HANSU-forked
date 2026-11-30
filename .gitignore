@@ -5,3 +5,8 @@ dist/
 !.env.example
 *.log
 .DS_Store
+
+# KataGo: 설정(*.cfg)은 커밋, 실행 파일·모델은 각자 준비 (bun run katago:setup)
+infra/katago/katago
+infra/katago/*.bin.gz
+analysis_logs/
