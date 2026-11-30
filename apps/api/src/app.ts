@@ -2,6 +2,7 @@ import type { HealthResponse } from '@hansu/shared'
 import { error, json } from './http'
 import type { KataGoEngine } from './katago/engine'
 import { handleAnalyze } from './routes/analyze'
+import { handleCount } from './routes/count'
 import { handleMove } from './routes/move'
 
 /** 요청 처리에 필요한 것들. 테스트에서는 가짜로 바꿔 넣는다 */
@@ -25,6 +26,8 @@ export async function handleRequest(req: Request, deps: AppDeps): Promise<Respon
       return handleMove(req, deps)
     case 'POST /api/analyze':
       return handleAnalyze(req, deps)
+    case 'POST /api/count':
+      return handleCount(req, deps)
   }
 
   return error('없는 경로입니다', 404)
