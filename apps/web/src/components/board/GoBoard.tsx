@@ -118,7 +118,7 @@ export default function GoBoard() {
       className={styles.board}
       viewBox={`0 0 ${boardPx} ${boardPx}`}
       role="group"
-      aria-label={`${size}路围棋棋盘，方向键选择位置，回车落子`}
+      aria-label={`${size}줄 바둑판, 방향키로 위치 선택, Enter로 착수`}
     >
       <defs>
         <radialGradient id="bG" cx="32%" cy="22%" r="78%">
@@ -300,7 +300,7 @@ export default function GoBoard() {
               fill="transparent"
               className={styles.target}
               role="button"
-              aria-label={`${COORD_LETTERS[x]}${size - y}${stone === 0 ? '，落子' : stone === 1 ? '，黑子' : '，白子'}`}
+              aria-label={`${COORD_LETTERS[x]}${size - y}${stone === 0 ? ', 빈 자리' : stone === 1 ? ', 흑돌' : ', 백돌'}`}
               aria-disabled={stone !== 0}
               tabIndex={focus[0] === x && focus[1] === y ? 0 : -1}
               style={{ cursor: stone === 0 ? 'pointer' : 'default' }}

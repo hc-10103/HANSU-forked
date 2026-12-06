@@ -83,7 +83,7 @@ export function useKataGoAnalysis(
           // Ignore responses superseded by a newer position.
           if (requestId !== requestRef.current) return
           if (!res.success || typeof res.blackWinRate !== 'number') {
-            setError(res.error ?? '分析引擎未返回胜率')
+            setError(res.error ?? '분석 엔진이 승률을 보내지 않았습니다')
             return
           }
           setError(null)

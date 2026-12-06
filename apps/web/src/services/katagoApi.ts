@@ -19,14 +19,14 @@ async function readJson<T>(res: Response): Promise<T> {
   if (!text) {
     throw new Error(
       res.status === 502 || res.status === 504
-        ? `后端未启动（${res.status}）。请先运行：cd backend && bun run dev`
-        : `空响应（HTTP ${res.status}）`,
+        ? `백엔드 서버가 실행 중이 아닙니다 (${res.status}). 먼저 실행하세요: bun run dev:api`
+        : `빈 응답 (HTTP ${res.status})`,
     )
   }
   try {
     return JSON.parse(text) as T
   } catch {
-    throw new Error(`响应不是合法 JSON（HTTP ${res.status}）：${text.slice(0, 120)}`)
+    throw new Error(`JSON 형식이 아닌 응답 (HTTP ${res.status}): ${text.slice(0, 120)}`)
   }
 }
 
