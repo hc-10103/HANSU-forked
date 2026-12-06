@@ -67,49 +67,49 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
     <div className={styles.panel}>
       <div className={styles.panelHeading}>
         <div>
-          <h2>对局信息</h2>
+          <h2>대국 정보</h2>
         </div>
         <button
           className={styles.moreIconButton}
           type="button"
           onClick={() => setShowSettings(true)}
-          aria-label="对局设置"
+          aria-label="대국 설정"
         >
-          设置
+          설정
         </button>
       </div>
 
       {/* Mode indicator */}
       {isReview && (
         <div className={styles.modeTag}>
-          复盘模式 · 第 {state.reviewIndex} / {state.moves.length} 手
+          복기 중 · {state.reviewIndex} / {state.moves.length}수
           <button
             className={styles.modeExit}
             onClick={() => dispatch({ type: 'EXIT_REVIEW' })}
           >
-            退出
+            나가기
           </button>
         </div>
       )}
       {isTry && (
         <div className={styles.modeTag}>
-          摆棋中 · 可自由落子
+          놓아보기 · 자유롭게 놓아 보세요
           <button
             className={styles.modeExit}
             onClick={() => dispatch({ type: 'EXIT_TRY' })}
           >
-            还原
+            원래대로
           </button>
         </div>
       )}
       {state.countingMode === 'requested' && (
         <div className={styles.modeTag}>
-          数子中 · 请确认数目结果
+          집 세는 중 · 결과를 확인해 주세요
           <button
             className={styles.modeExit}
             onClick={() => dispatch({ type: 'CANCEL_COUNT' })}
           >
-            取消
+            취소
           </button>
         </div>
       )}
@@ -123,20 +123,20 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
             />
             <span className={styles.turnText}>
               {isTry
-                ? '摆棋中'
+                ? '놓아보는 중'
                 : state.aiMode !== 'none' &&
                     state.aiMode.endsWith(
                       state.currentPlayer === 1 ? 'black' : 'white',
                     )
-                  ? '等待 AI 落子'
+                  ? 'AI가 생각하는 중'
                   : state.currentPlayer === 1
-                    ? '轮到黑方'
-                    : '轮到白方'}
+                    ? '흑 차례'
+                    : '백 차례'}
             </span>
           </div>
           <div className={styles.turnMetaGroup}>
             <span className={styles.gameMeta}>
-              {state.moves.length}手 · {state.size}路 · 贴{state.komi}
+              {state.moves.length}수 · {state.size}줄 · 덤 {state.komi}
             </span>
           </div>
         </div>
@@ -144,10 +144,10 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
       {state.gameOver && !isReview && (
         <div className={styles.winner}>
           {state.winner === 1
-            ? '黑方胜！'
+            ? '흑 승리!'
             : state.winner === -1
-              ? '白方胜！'
-              : '平局！'}
+              ? '백 승리!'
+              : '무승부!'}
         </div>
       )}
 
@@ -157,17 +157,17 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
             className={`${styles.playerCard} ${state.currentPlayer === 1 && !state.gameOver ? styles.activePlayerCard : ''}`}
           >
             <span className={`${styles.playerStone} ${styles.turnBlack}`} />
-            <span className={styles.playerName}>黑子</span>
+            <span className={styles.playerName}>흑</span>
             <span className={styles.playerCaptures}>
-              提子: {state.captures.black}
+              따낸 돌: {state.captures.black}
             </span>
           </div>
           <div
             className={`${styles.playerCard} ${state.currentPlayer === -1 && !state.gameOver ? styles.activePlayerCard : ''}`}
           >
-            <span className={styles.playerName}>白子</span>
+            <span className={styles.playerName}>백</span>
             <span className={styles.playerCaptures}>
-              提子: {state.captures.white}
+              따낸 돌: {state.captures.white}
             </span>
             <span className={`${styles.playerStone} ${styles.turnWhite}`} />
           </div>
@@ -180,32 +180,32 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
           <div className={styles.evalTitle}>
             {useEngine ? (
               <>
-                KataGo 分析
+                KataGo 분석
                 <span className={styles.evalVisits}>
-                  {engineAnalysis.visits} 次搜索
+                  {engineAnalysis.visits}회 탐색
                 </span>
               </>
             ) : kata.error ? (
               <>
-                引擎不可用
-                <span className={styles.evalVisits}>显示本地估算</span>
+                엔진 연결 안 됨
+                <span className={styles.evalVisits}>간이 계산으로 표시</span>
               </>
             ) : (
-              '形势估算 · 本地启发式'
+              '형세 판단 · 간이 계산'
             )}
           </div>
           <div className={styles.evalLead}>
             {blackLead === null
-              ? '形势判断'
+              ? '형세 판단'
               : blackLead > 0
-                ? `黑领先 ${blackLead.toFixed(useEngine ? 1 : 0)}目`
+                ? `흑 ${blackLead.toFixed(useEngine ? 1 : 0)}집 앞섬`
                 : blackLead < 0
-                  ? `白领先 ${Math.abs(blackLead).toFixed(useEngine ? 1 : 0)}目`
-                  : '形势均衡'}
+                  ? `백 ${Math.abs(blackLead).toFixed(useEngine ? 1 : 0)}집 앞섬`
+                  : '형세 비슷'}
           </div>
           <div className={styles.winRateRow}>
             <span className={`${styles.evalPercent} ${styles.evalBlack}`}>
-              黑胜率 {Math.round((blackWinRate ?? 0) * 100)}%
+              흑 승률 {Math.round((blackWinRate ?? 0) * 100)}%
             </span>
             <div className={styles.winRateBar}>
               <div
@@ -214,7 +214,7 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
               />
             </div>
             <span className={`${styles.evalPercent} ${styles.evalWhite}`}>
-              白 {Math.round((1 - (blackWinRate ?? 0)) * 100)}%
+              백 {Math.round((1 - (blackWinRate ?? 0)) * 100)}%
             </span>
           </div>
           {kata.error && (
@@ -229,14 +229,14 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
       {scores && (
         <div className={styles.scores}>
           <div className={styles.scoreItem}>
-            <span>黑方</span>
-            <span className={styles.scoreValue}>{scores.black} 目</span>
+            <span>흑</span>
+            <span className={styles.scoreValue}>{scores.black}집</span>
           </div>
           <div className={styles.scoreItem}>
-            <span>白方</span>
-            <span className={styles.scoreValue}>{scores.white} 目</span>
+            <span>백</span>
+            <span className={styles.scoreValue}>{scores.white}집</span>
           </div>
-          <div className={styles.komiNote}>含贴目 {state.komi}</div>
+          <div className={styles.komiNote}>덤 {state.komi}집 포함</div>
         </div>
       )}
 
@@ -249,20 +249,20 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
               onClick={() => dispatch({ type: 'REVIEW_PREV' })}
               disabled={state.reviewIndex <= 0}
             >
-              &lt; 上一步
+              &lt; 이전 수
             </button>
             <button
               className={`${styles.btn} ${styles.btnNav}`}
               onClick={() => dispatch({ type: 'REVIEW_NEXT' })}
               disabled={state.reviewIndex >= state.moves.length}
             >
-              下一步 &gt;
+              다음 수 &gt;
             </button>
             <button
               className={`${styles.btn} ${styles.btnTry}`}
               onClick={() => dispatch({ type: 'ENTER_TRY' })}
             >
-              摆棋
+              놓아보기
             </button>
           </div>
         </>
@@ -277,35 +277,35 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
               onClick={() => dispatch({ type: 'PASS' })}
               disabled={!isPlaying}
             >
-              停一手
+              패스
             </button>
             <button
               className={`${styles.btn} ${styles.btnUndo}`}
               onClick={() => dispatch({ type: 'UNDO' })}
               disabled={state.history.length === 0 || state.gameOver}
             >
-              悔棋
+              무르기
             </button>
             <button
               className={`${styles.btn} ${styles.btnResign}`}
               onClick={() => dispatch({ type: 'RESIGN' })}
               disabled={!isPlaying}
             >
-              认输
+              기권
             </button>
             <button
               className={`${styles.btn} ${styles.btnCount}`}
               onClick={() => dispatch({ type: 'REQUEST_COUNT' })}
               disabled={!isPlaying || state.moves.length < 2}
             >
-              数子
+              집 세기
             </button>
             <button
               className={`${styles.btn} ${styles.btnTry}`}
               onClick={() => dispatch({ type: 'ENTER_TRY' })}
               disabled={!canTry}
             >
-              摆棋
+              놓아보기
             </button>
           </div>
         </>
@@ -317,12 +317,12 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
           <div className={styles.countResult}>
             {state.countingDeadStones.length > 0 && (
               <div className={styles.countDeadStones}>
-                <div className={styles.countDeadTitle}>判定死子</div>
+                <div className={styles.countDeadTitle}>죽은 돌</div>
                 <div className={styles.countDeadList}>
                   <span className={styles.countDeadNote}>
                     {state.countingDeadStones.filter((s) => s.color === 1)
                       .length > 0 &&
-                      `黑 ${state.countingDeadStones.filter((s) => s.color === 1).length} 枚`}
+                      `흑 ${state.countingDeadStones.filter((s) => s.color === 1).length}개`}
                     {state.countingDeadStones.filter((s) => s.color === 1)
                       .length > 0 &&
                       state.countingDeadStones.filter((s) => s.color === -1)
@@ -330,33 +330,33 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
                       ' · '}
                     {state.countingDeadStones.filter((s) => s.color === -1)
                       .length > 0 &&
-                      `白 ${state.countingDeadStones.filter((s) => s.color === -1).length} 枚`}
+                      `백 ${state.countingDeadStones.filter((s) => s.color === -1).length}개`}
                   </span>
                 </div>
               </div>
             )}
             <div className={styles.countRow}>
               <span className={styles.countLabel}>
-                <span className={`${styles.miniStone} ${styles.miniBlack}`} />黑
+                <span className={`${styles.miniStone} ${styles.miniBlack}`} />흑
               </span>
               <span className={styles.countValue}>
-                {state.countingBlackScore} 目
+                {state.countingBlackScore}집
               </span>
             </div>
             <div className={styles.countRow}>
               <span className={styles.countLabel}>
-                <span className={`${styles.miniStone} ${styles.miniWhite}`} />白
+                <span className={`${styles.miniStone} ${styles.miniWhite}`} />백
               </span>
               <span className={styles.countValue}>
-                {state.countingWhiteScore} 目 (含贴目 {state.komi})
+                {state.countingWhiteScore}집 (덤 {state.komi} 포함)
               </span>
             </div>
             <div className={styles.countDiff}>
               {state.countingBlackScore > state.countingWhiteScore
-                ? `黑胜 ${state.countingBlackScore - state.countingWhiteScore} 目`
+                ? `흑 ${state.countingBlackScore - state.countingWhiteScore}집 승`
                 : state.countingWhiteScore > state.countingBlackScore
-                  ? `白胜 ${state.countingWhiteScore - state.countingBlackScore} 目`
-                  : '平局'}
+                  ? `백 ${state.countingWhiteScore - state.countingBlackScore}집 승`
+                  : '무승부'}
             </div>
           </div>
           <div className={styles.buttons}>
@@ -364,13 +364,13 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
               className={`${styles.btn} ${styles.btnAccept}`}
               onClick={() => dispatch({ type: 'ACCEPT_COUNT' })}
             >
-              接受
+              수락
             </button>
             <button
               className={`${styles.btn} ${styles.btnReject}`}
               onClick={() => dispatch({ type: 'REJECT_COUNT' })}
             >
-              拒绝
+              거절
             </button>
           </div>
         </>
@@ -384,7 +384,7 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
             onClick={() => dispatch({ type: 'UNDO' })}
             disabled={state.history.length === 0}
           >
-            撤销
+            한 수 취소
           </button>
         </div>
       )}
@@ -396,13 +396,13 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
             className={`${styles.btn} ${styles.btnReview}`}
             onClick={() => dispatch({ type: 'ENTER_REVIEW' })}
           >
-            复盘
+            복기하기
           </button>
         </div>
       )}
 
       <p className={styles.panelHint}>
-        棋子表情随气数变化：气越少越紧张。
+        돌의 표정은 활로(숨 쉴 자리) 수에 따라 바뀌어요. 활로가 적을수록 긴장해요.
       </p>
       <dialog
         ref={settingsRef}
@@ -411,12 +411,12 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
         onClose={() => setShowSettings(false)}
       >
         <div className={styles.settingsHeader}>
-          <span id="settings-title">对局设置</span>
+          <span id="settings-title">대국 설정</span>
           <button
             className={styles.modalClose}
             type="button"
             onClick={() => setShowSettings(false)}
-            aria-label="关闭设置"
+            aria-label="설정 닫기"
           >
             ×
           </button>
@@ -427,7 +427,7 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
             type="button"
             onClick={onBackToMenu}
           >
-            返回棋室
+            메뉴로 돌아가기
           </button>
           <button
             className={styles.settingsButton}
@@ -435,7 +435,7 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
             onClick={saveSGF}
             disabled={state.moves.length === 0}
           >
-            导出 SGF 棋谱
+            SGF 기보 저장
           </button>
         </div>
       </dialog>

@@ -37,7 +37,7 @@
   padding: clamp(12px, 3dvh, 32px) 0;
 }
 .menuTitle {
-  font-family: "Songti SC", "SimSun", serif;
+  font-family: "AppleMyungjo", "Nanum Myeongjo", serif;
   font-size: clamp(30px, 6.4dvh, 52px);
   font-weight: 500;
   line-height: 1.35;

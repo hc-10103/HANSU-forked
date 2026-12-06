@@ -34,33 +34,33 @@ export default function GameScreen({
     <>
       <header className={styles.header}>
         <div className={styles.brand}>
-          itsmygo<span>．</span>
+          HANSU<span>.</span>
         </div>
         <span className={styles.headerMeta}>
-          {state.size} 路 · 贴 {state.komi} 目 ·{' '}
+          {state.size}줄 · 덤 {state.komi}집 ·{' '}
           {state.aiMode === 'none'
-            ? '双人对弈'
+            ? '2인 대국'
             : state.aiMode.startsWith('katago')
               ? 'KataGo'
-              : '本地 AI'}
+              : '기본 AI'}
         </span>
         <button className={styles.back} onClick={onBackToMenu}>
-          ← 返回棋室
+          ← 메뉴로
         </button>
       </header>
       <div className={styles.gameArea}>
-        <section className={styles.boardStage} aria-label="对局棋盘">
+        <section className={styles.boardStage} aria-label="대국 바둑판">
           <div className={styles.boardHeading}>
             <h1>
               {state.mode === 'review'
-                ? '复盘'
+                ? '복기'
                 : state.mode === 'try'
-                  ? '摆棋'
-                  : '对局进行中'}
+                  ? '놓아보기'
+                  : '대국 중'}
             </h1>
             <span>
-              {state.moves.length} 手
-              {state.gameOver ? ' · 已结束' : ''}
+              {state.moves.length}수
+              {state.gameOver ? ' · 종료' : ''}
             </span>
           </div>
           <div className={styles.boardViewport}>
@@ -69,8 +69,8 @@ export default function GameScreen({
             </div>
           </div>
           <div className={styles.boardFoot}>
-            <span>黑先 · 贴 {state.komi} 目</span>
-            <span>橙点 = 最后一手</span>
+            <span>흑 먼저 · 덤 {state.komi}집</span>
+            <span>주황 점 = 마지막 수</span>
           </div>
         </section>
         <GamePanel onBackToMenu={onBackToMenu} />

@@ -13,7 +13,7 @@ export function useGameAutoSave(state: GameState) {
       saveRecord({
         id: Date.now().toString(),
         size: state.size,
-        date: new Date().toLocaleString('zh-CN'),
+        date: new Date().toLocaleString('ko-KR'),
         moves: [...state.moves],
         result,
         komi: state.komi,

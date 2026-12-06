@@ -69,19 +69,19 @@ export default function MenuScreen({
     >
       <header className={styles.menuHeader}>
         <strong>
-          itsmygo<span>．</span>
+          HANSU<span>.</span>
         </strong>
-        <span>围棋 · 一起下一局</span>
+        <span>바둑 입문자를 위한 연습실</span>
       </header>
       <div className={styles.menuLayout}>
         <section className={styles.hero}>
           <h1 className={styles.menuTitle}>
-            一黑一白，
+            흑과 백,
             <br />
-            皆有<span>妙趣。</span>
+            한 수씩 <span>배워요.</span>
           </h1>
           <p className={styles.menuSub}>
-            9 路、13 路、19 路棋盘。双人对弈，或和 AI 下一局。
+            9줄·13줄·19줄 바둑판. 친구와 두거나 AI와 한 판 두어 보세요.
           </p>
           <div className={styles.heroArt} aria-hidden="true">
             <div className={styles.artGrid} />
@@ -97,18 +97,18 @@ export default function MenuScreen({
             </div>
           </div>
           <div className={styles.heroTags}>
-            <span>三种棋盘</span>
-            <span>表情棋子</span>
-            <span>复盘与摆棋</span>
-            <span>SGF 导出</span>
+            <span>세 가지 바둑판</span>
+            <span>표정 있는 바둑돌</span>
+            <span>복기와 놓아보기</span>
+            <span>SGF 저장</span>
           </div>
         </section>
-        <section className={styles.menuContent} aria-label="棋室">
+        <section className={styles.menuContent} aria-label="대국실">
           {!showConfig && !showHistory && (
             <div className={styles.menuButtons}>
               <div className={styles.sectionIntro}>
-                <h2>选择对局方式</h2>
-                <p>四种模式，随时可以换。</p>
+                <h2>대국 방식 선택</h2>
+                <p>네 가지 모드, 언제든 바꿀 수 있어요.</p>
               </div>
               <button
                 className={styles.menuBtn}
@@ -119,13 +119,13 @@ export default function MenuScreen({
               >
                 <span className={styles.menuBtnIcon}>●</span>
                 <span>
-                  双人对弈<small>两人轮流落子，同一块棋盘</small>
+                  2인 대국<small>한 바둑판에서 번갈아 두기</small>
                 </span>
               </button>
               <button className={styles.menuBtn} onClick={openHistory}>
                 <span className={styles.menuBtnIcon}>◇</span>
                 <span>
-                  对局历史<small>打开存过的棋谱，逐步复盘</small>
+                  대국 기록<small>저장한 기보를 열어 한 수씩 복기</small>
                 </span>
               </button>
               <button
@@ -137,7 +137,7 @@ export default function MenuScreen({
               >
                 <span className={styles.menuBtnIcon}>☆</span>
                 <span>
-                  本地 AI<small>浏览器内置，无需联网</small>
+                  기본 AI<small>브라우저에서 바로, 인터넷 필요 없음</small>
                 </span>
               </button>
               <button
@@ -153,7 +153,7 @@ export default function MenuScreen({
               >
                 <span className={styles.menuBtnIcon}>⚡</span>
                 <span>
-                  KataGo<small>需要后端引擎，棋力更强</small>
+                  KataGo<small>서버 엔진 사용, 더 강한 AI</small>
                 </span>
               </button>
             </div>
@@ -163,15 +163,15 @@ export default function MenuScreen({
             <div className={styles.config}>
               <div className={styles.configTitle}>
                 {config.aiMode === "none"
-                  ? "新建对局"
+                  ? "새 대국"
                   : config.aiMode.startsWith("katago")
-                    ? "KataGo对战"
-                    : "AI对战"}
+                    ? "KataGo 대국"
+                    : "AI 대국"}
               </div>
 
               {config.aiMode !== "none" && (
                 <div className={styles.configGroup}>
-                  <span className={styles.configLabel}>执子</span>
+                  <span className={styles.configLabel}>내 돌</span>
                   <div className={styles.configOptions}>
                     <button
                       aria-pressed={config.playerColor === 1}
@@ -181,7 +181,7 @@ export default function MenuScreen({
                       }
                     >
                       <span className={`${styles.stoneDot} ${styles.stoneDotBlack}`} />
-                      黑棋
+                      흑돌
                     </button>
                     <button
                       aria-pressed={config.playerColor === -1}
@@ -191,14 +191,14 @@ export default function MenuScreen({
                       }
                     >
                       <span className={`${styles.stoneDot} ${styles.stoneDotWhite}`} />
-                      白棋
+                      백돌
                     </button>
                   </div>
                 </div>
               )}
 
               <div className={styles.configGroup}>
-                <span className={styles.configLabel}>棋盘</span>
+                <span className={styles.configLabel}>바둑판</span>
                 <div className={styles.configOptions}>
                   {[9, 13, 19].map((s) => (
                     <button
@@ -207,14 +207,14 @@ export default function MenuScreen({
                       className={`${styles.configOpt} ${config.size === s ? styles.configOptActive : ""}`}
                       onClick={() => setConfig((c) => ({ ...c, size: s }))}
                     >
-                      {s}路
+                      {s}줄
                     </button>
                   ))}
                 </div>
               </div>
 
               <div className={styles.configGroup}>
-                <span className={styles.configLabel}>贴目</span>
+                <span className={styles.configLabel}>덤</span>
                 <div className={styles.configOptions}>
                   {[5.5, 6.5, 7.5].map((k) => (
                     <button
@@ -234,13 +234,13 @@ export default function MenuScreen({
                   className={styles.configStart}
                   onClick={() => onStartGame(config)}
                 >
-                  开始对局 →
+                  대국 시작 →
                 </button>
                 <button
                   className={styles.configCancel}
                   onClick={() => setShowConfig(false)}
                 >
-                  返回
+                  뒤로
                 </button>
               </div>
             </div>
@@ -248,36 +248,36 @@ export default function MenuScreen({
 
           {showHistory && (
             <div className={styles.historyPanel}>
-              <div className={styles.configTitle}>对局历史</div>
+              <div className={styles.configTitle}>대국 기록</div>
               <div ref={historyListRef} className={styles.historyList}>
                 {records.length === 0 ? (
-                  <div className={styles.historyEmpty}>暂无记录</div>
+                  <div className={styles.historyEmpty}>아직 저장된 대국이 없어요</div>
                 ) : (
                   visibleRecords.map((rec) => (
                     <div key={rec.id} className={styles.historyItem}>
                       <button
                         className={styles.historyOpen}
                         onClick={() => onLoadRecord(rec)}
-                        aria-label={`打开 ${rec.date} 的 ${rec.size} 路对局`}
+                        aria-label={`${rec.date} ${rec.size}줄 대국 열기`}
                       >
                         <span className={styles.historyInfo}>
                           <span>
-                            {rec.size}路 · {rec.date}
+                            {rec.size}줄 · {rec.date}
                           </span>
                           <span className={styles.historyResult}>
                             {rec.result}
                           </span>
                         </span>
                         <span className={styles.historyInfo}>
-                          {rec.moves.length} 手
+                          {rec.moves.length}수
                         </span>
                       </button>
                       <button
                         className={styles.historyDel}
                         onClick={() => handleDelete(rec.id)}
-                        aria-label={`删除 ${rec.date} 的对局`}
+                        aria-label={`${rec.date} 대국 삭제`}
                       >
-                        删除
+                        삭제
                       </button>
                     </div>
                   ))
@@ -288,11 +288,11 @@ export default function MenuScreen({
                   className={styles.configCancel}
                   onClick={() => setShowHistory(false)}
                 >
-                  返回
+                  뒤로
                 </button>
                 <button
                   className={styles.pageButton}
-                  aria-label="上一页对局"
+                  aria-label="이전 페이지"
                   disabled={currentPage === 0}
                   onClick={() => setHistoryPage(currentPage - 1)}
                 >
@@ -303,7 +303,7 @@ export default function MenuScreen({
                 </span>
                 <button
                   className={styles.pageButton}
-                  aria-label="下一页对局"
+                  aria-label="다음 페이지"
                   disabled={currentPage >= pageCount - 1}
                   onClick={() => setHistoryPage(currentPage + 1)}
                 >
@@ -315,8 +315,8 @@ export default function MenuScreen({
         </section>
       </div>
       <footer className={styles.menuFooter}>
-        <span>本地保存最近 50 局</span>
-        <span>itsmygo</span>
+        <span>최근 50판까지 이 기기에 저장</span>
+        <span>ItsMyGo 기반</span>
       </footer>
     </div>
   );
