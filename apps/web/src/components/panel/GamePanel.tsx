@@ -15,6 +15,8 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
   const { state, dispatch } = useGameContext()
   const { saveSGF } = useGamePersistence(state)
   const [showSettings, setShowSettings] = useState(false)
+  // 힌트 안내를 연 시점의 수 번호. 다음 수를 두면 안내가 저절로 닫힌다.
+  const [hintAt, setHintAt] = useState<number | null>(null)
   const settingsRef = useRef<HTMLDialogElement>(null)
 
   useEffect(() => {
@@ -62,6 +64,7 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
       ? evalResult.winRate
       : null
   const canTry = !isTry && state.moves.length > 0 && !state.gameOver
+  const showHintNotice = hintAt === state.moves.length
 
   return (
     <div className={styles.panel}>
@@ -273,6 +276,15 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
         <>
           <div className={`${styles.buttons} ${styles.primaryControls}`}>
             <button
+              className={`${styles.btn} ${styles.btnHint}`}
+              onClick={() =>
+                setHintAt(showHintNotice ? null : state.moves.length)
+              }
+              aria-expanded={showHintNotice}
+            >
+              <span aria-hidden="true">💡</span> 힌트
+            </button>
+            <button
               className={`${styles.btn} ${styles.btnPass}`}
               onClick={() => dispatch({ type: 'PASS' })}
               disabled={!isPlaying}
@@ -308,6 +320,12 @@ export default function GamePanel({ onBackToMenu }: GamePanelProps) {
               놓아보기
             </button>
           </div>
+          {showHintNotice && (
+            <p className={styles.hintNotice} role="status">
+              <strong>힌트는 준비 중이에요.</strong>
+              곧 어디를 보면 좋을지, 어떤 수가 좋은지 단계별로 알려드릴게요.
+            </p>
+          )}
         </>
       )}
 
