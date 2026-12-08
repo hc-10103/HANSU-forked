@@ -4,7 +4,7 @@
 오픈소스 바둑 게임 [ItsMyGo](https://github.com/mjklfxy/itsmygo)를 기반으로, 단계형 힌트와 KataGo 분석, OGS 사활 문제 기능을 더하고 있습니다.
 
 - 원본 오픈소스: [mjklfxy/itsmygo](https://github.com/mjklfxy/itsmygo) (MIT) — 자세한 출처는 [NOTICE.md](NOTICE.md)
-- 배포 URL: (Vercel 연결 후 추가)
+- 배포 URL: https://hansu-two.vercel.app
 
 ## 구조
 
@@ -35,3 +35,6 @@ bun run test
 - Bun 모노레포 구성, API 서버 health 체크
 - 프론트·백엔드 공용 로직 (좌표 변환, 덤, AI 난이도)
 - ItsMyGo 프론트엔드를 `apps/web` 으로 옮김
+- KataGo 연결, AI 착수 · 형세 분석 · 집 계산 API
+- 화면 한국어화, HANSU 색 테마
+- 힌트 버튼과 사활 문제 메뉴 자리 추가 (기능은 준비 중)
