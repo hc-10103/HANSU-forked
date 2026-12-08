@@ -275,7 +275,7 @@ export default function GoBoard() {
             cy={toP(hover[1])}
             r={sr + 3}
             fill="none"
-            stroke="#47664c"
+            stroke="#3a3f42"
             strokeWidth="1"
             strokeDasharray="3 3"
           />

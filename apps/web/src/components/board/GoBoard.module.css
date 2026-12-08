@@ -17,7 +17,7 @@
 }
 .target:focus-visible {
   outline: none;
-  stroke: #345c4b;
+  stroke: var(--primary);
   stroke-width: 2;
   rx: 6;
 }

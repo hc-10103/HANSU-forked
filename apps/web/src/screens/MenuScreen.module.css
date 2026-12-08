@@ -41,11 +41,12 @@
   font-size: clamp(30px, 6.4dvh, 52px);
   font-weight: 500;
   line-height: 1.35;
-  letter-spacing: 1px;
+  letter-spacing: -0.5px;
+  word-spacing: -0.1em;
   margin: 0;
 }
 .menuTitle span {
-  color: var(--green);
+  color: var(--accent);
 }
 .menuSub {
   font-size: var(--text-sm);
@@ -66,8 +67,8 @@
   position: absolute;
   inset: 20px 10px 0;
   background-image:
-    linear-gradient(#8d9c7b26 1px, transparent 1px),
-    linear-gradient(90deg, #8d9c7b26 1px, transparent 1px);
+    linear-gradient(#8f8c7b26 1px, transparent 1px),
+    linear-gradient(90deg, #8f8c7b26 1px, transparent 1px);
   background-size: 32px 32px;
   transform: perspective(500px) rotateX(36deg) rotateZ(-8deg);
   mask-image: radial-gradient(ellipse, black 20%, transparent 70%);
@@ -106,7 +107,7 @@
 .artWhite {
   top: 72px;
   left: 188px;
-  color: #34473e;
+  color: #33383a;
   background: radial-gradient(circle at 32% 20%, white, #f3f2e5 65%, #d3d5c3);
   transform: rotate(12deg);
   animation: float 5s 1s ease-in-out infinite;
@@ -151,7 +152,7 @@
   height: 100%;
   min-height: 0;
   display: grid;
-  grid-template-rows: auto repeat(4, minmax(56px, 1fr));
+  grid-template-rows: auto repeat(5, minmax(52px, 1fr));
   gap: 10px;
 }
 .sectionIntro {
@@ -187,16 +188,36 @@
   color: var(--ink-muted);
   margin-top: 4px;
 }
-.menuBtn:hover {
-  border-color: var(--green);
+.menuBtn:hover:not(:disabled) {
+  border-color: var(--primary);
+  box-shadow: 0 6px 14px -10px #1d212380;
+  transform: translateY(-1px);
+}
+.menuBtn:active:not(:disabled) {
+  transform: translateY(0);
+}
+.menuBtn:disabled {
+  background: transparent;
+  border-style: dashed;
+  color: var(--ink-muted);
+}
+.menuBadge {
+  margin-left: auto;
+  flex-shrink: 0;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--accent-tint);
+  color: var(--accent);
+  font-size: var(--text-xs);
+  font-weight: 600;
 }
 .menuBtn:first-of-type {
-  background: var(--green);
+  background: var(--primary);
   color: #fffef5;
-  border-color: var(--green);
+  border-color: var(--primary);
 }
 .menuBtn:first-of-type small {
-  color: #d8e4d2;
+  color: #d9d8d0;
 }
 .menuBtnIcon {
   width: 22px;
@@ -270,13 +291,13 @@
   border: 1px solid #c9ccbb;
 }
 .configOpt:hover {
-  border-color: var(--green);
+  border-color: var(--primary);
 }
 .configOptActive {
-  background: var(--green-tint);
-  border-color: var(--green);
-  color: var(--green);
-  box-shadow: inset 0 0 0 1px var(--green);
+  background: var(--primary-tint);
+  border-color: var(--primary);
+  color: var(--primary);
+  box-shadow: inset 0 0 0 1px var(--primary);
 }
 .configButtons {
   flex-shrink: 0;
@@ -293,12 +314,12 @@
 }
 .configStart {
   flex: 2;
-  border: 1px solid var(--green);
-  background: var(--green);
+  border: 1px solid var(--primary);
+  background: var(--primary);
   color: white;
 }
 .configStart:hover {
-  background: var(--green-dark);
+  background: var(--primary-dark);
 }
 .configCancel {
   flex: 1;
@@ -307,7 +328,7 @@
   color: var(--ink-muted);
 }
 .configCancel:hover {
-  border-color: var(--green);
+  border-color: var(--primary);
   color: var(--ink);
 }
 .historyList {
@@ -335,7 +356,7 @@
   border: 1px solid var(--line);
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--green);
+  color: var(--primary);
 }
 .pageButton:disabled {
   opacity: 0.35;
@@ -350,7 +371,7 @@
   height: 72px;
   flex-shrink: 0;
   padding: 10px 12px;
-  background: #f1f3e9;
+  background: #f2f0e8;
   border-radius: var(--radius-sm);
   display: flex;
   align-items: center;
@@ -376,7 +397,7 @@
   color: var(--ink-muted);
 }
 .historyResult {
-  color: var(--green);
+  color: var(--primary);
   font-weight: 600;
 }
 .historyDel {

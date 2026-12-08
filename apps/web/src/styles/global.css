@@ -1,6 +1,6 @@
 :root {
   font-family: "Segoe UI", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
-  color: #273d36;
+  color: #26292b;
   background: #f5f3eb;
   font-synthesis: none;
 
@@ -18,17 +18,18 @@
   --radius-pill: 999px;
 
   /* ---- Colour ---- */
-  --ink: #273d36;
-  --ink-muted: #5c6359; /* 5.59:1 on --canvas */
-  --ink-faint: #7d8479; /* 4.6:1 on --canvas, decorative labels only */
-  --green: #345c4b;
-  --green-dark: #244b3a;
-  --green-tint: #e9efdf;
-  --line: #dedfd3;
+  --ink: #26292b;
+  --ink-muted: #5d5f5a; /* 5.82:1 on --canvas */
+  --ink-faint: #73756f; /* 4.2:1 on --canvas, decorative labels only */
+  --primary: #2f3437;
+  --primary-dark: #1d2123;
+  --primary-tint: #eceae2;
+  --line: #dfddd2;
   --paper: #fffef8;
   --canvas: #f5f3eb;
-  --accent: #9c5426; /* 5.09:1 on --canvas */
-  --accent-bright: #c77743; /* decorative marks on wood only */
+  --accent: #a84d15; /* 5.06:1 on --canvas */
+  --accent-bright: #e2893f; /* decorative marks only */
+  --accent-tint: #fcecdc;
   --danger: #8f4a32;
 }
 *,
@@ -43,7 +44,7 @@ body {
   overflow: hidden;
   overscroll-behavior: none;
   background:
-    radial-gradient(ellipse at 15% 10%, #e7eddf 0, transparent 50%), var(--canvas);
+    radial-gradient(ellipse at 15% 10%, #ece8dc 0, transparent 50%), var(--canvas);
   -webkit-font-smoothing: antialiased;
 }
 button {
@@ -53,18 +54,20 @@ button {
   transition:
     background 160ms,
     border-color 160ms,
-    color 160ms;
+    color 160ms,
+    box-shadow 160ms,
+    transform 120ms;
 }
 button:disabled {
   cursor: not-allowed;
 }
 button:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--green);
+  outline: 2px solid var(--primary);
   outline-offset: 3px;
 }
 ::selection {
-  background: #d4e4cb;
+  background: #f3d9bf;
 }
 @media (prefers-reduced-motion: reduce) {
   *,

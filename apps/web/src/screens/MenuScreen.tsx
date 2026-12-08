@@ -108,7 +108,7 @@ export default function MenuScreen({
             <div className={styles.menuButtons}>
               <div className={styles.sectionIntro}>
                 <h2>대국 방식 선택</h2>
-                <p>네 가지 모드, 언제든 바꿀 수 있어요.</p>
+                <p>대국 모드를 고르세요. 사활 문제는 곧 열려요.</p>
               </div>
               <button
                 className={styles.menuBtn}
@@ -155,6 +155,13 @@ export default function MenuScreen({
                 <span>
                   KataGo<small>서버 엔진 사용, 더 강한 AI</small>
                 </span>
+              </button>
+              <button className={styles.menuBtn} disabled>
+                <span className={styles.menuBtnIcon}>◎</span>
+                <span>
+                  사활 문제<small>입문용 문제를 풀며 수읽기 연습</small>
+                </span>
+                <span className={styles.menuBadge}>준비 중</span>
               </button>
             </div>
           )}
