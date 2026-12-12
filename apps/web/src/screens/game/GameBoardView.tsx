@@ -1,4 +1,3 @@
-import { hintArea, hintAreaTitle } from '@hansu/shared'
 import type { BoardHint } from '../../components/board/GoBoard'
 import FaceStone from '../../components/ui/FaceStone'
 import TopBar, { MoreDots } from '../../components/ui/TopBar'
@@ -60,13 +59,7 @@ function PlayerCards({ state, playerColor }: { state: GameState; playerColor: Pl
   )
 }
 
-function HintStatusCard({
-  hint,
-  size,
-}: {
-  hint: HintController
-  size: number
-}) {
+function HintStatusCard({ hint }: { hint: HintController }) {
   if (hint.status === 'error') {
     return (
       <div className={`${ui.card} ${ui.cardBad} ${styles.hintCard}`}>
@@ -86,17 +79,16 @@ function HintStatusCard({
     title = '힌트를 찾는 중이에요'
     meta = 'KataGo가 생각하고 있어요'
   } else if (hint.status === 'ready') {
-    if (!hint.best) {
+    const first = hint.spots[0]
+    if (!first) {
       title = '추천할 수를 찾지 못했어요'
-    } else if (hint.best.pass) {
+    } else if (first.pass) {
       title = '지금은 패스해도 괜찮아요'
-      meta = '힌트 1/1'
-    } else if (hint.step === 1) {
-      title = hintAreaTitle(hint.best.x, hint.best.y, size)
-      meta = '힌트 1/2'
+    } else if (hint.spots.length === 1) {
+      title = '표시한 자리가 좋아요'
     } else {
-      title = '표시한 자리에 두어 보세요'
-      meta = '힌트 2/2'
+      title = `좋은 자리 ${hint.spots.length}곳을 표시했어요`
+      meta = '이 중 어디에 둬도 좋아요'
     }
   }
 
@@ -148,7 +140,7 @@ function StatusCard({
   }
 
   if (!state.gameOver && hint.status !== 'closed') {
-    return <HintStatusCard hint={hint} size={state.size} />
+    return <HintStatusCard hint={hint} />
   }
 
   return (
@@ -180,14 +172,10 @@ export default function GameBoardView({
   if (
     !state.gameOver &&
     state.countingMode === 'none' &&
-    hint.status === 'ready' &&
-    hint.best &&
-    !hint.best.pass
+    hint.status === 'ready'
   ) {
-    boardHint =
-      hint.step === 1
-        ? { area: hintArea(hint.best.x, hint.best.y, state.size) }
-        : { point: { x: hint.best.x, y: hint.best.y } }
+    const points = hint.spots.flatMap((c) => (c.pass ? [] : [{ x: c.x, y: c.y }]))
+    if (points.length > 0) boardHint = { points }
   }
 
   let actions: React.ReactNode
@@ -259,33 +247,15 @@ export default function GameBoardView({
       </div>
     )
   } else if (hint.status === 'ready') {
-    actions =
-      hint.step === 1 && hint.best && !hint.best.pass ? (
-        <div className={styles.actions}>
-          <button
-            type="button"
-            className={`${ui.btn} ${ui.btnSm} ${ui.btnBamboo}`}
-            onClick={hint.next}
-          >
-            다음 힌트 보기
-          </button>
-          <button
-            type="button"
-            className={`${ui.btn} ${ui.btnSm} ${ui.btnPaper}`}
-            onClick={hint.close}
-          >
-            힌트 닫기
-          </button>
-        </div>
-      ) : (
-        <button
-          type="button"
-          className={`${ui.btn} ${ui.btnSm} ${ui.btnPaper}`}
-          onClick={hint.close}
-        >
-          힌트 닫기
-        </button>
-      )
+    actions = (
+      <button
+        type="button"
+        className={`${ui.btn} ${ui.btnSm} ${ui.btnPaper}`}
+        onClick={hint.close}
+      >
+        힌트 닫기
+      </button>
+    )
   } else if (hint.status === 'error') {
     actions = (
       <div className={styles.actions}>

@@ -6,6 +6,7 @@ import { checkBoardSize, checkMoves } from '../validate'
 /** 서버 보호를 위해 클라이언트가 정하지 못하게 고정 */
 export const ANALYZE_VISITS = 200
 export const MAX_CANDIDATES = 3
+export const MIN_CANDIDATE_VISIT_SHARE = 0.1
 
 export async function handleAnalyze(req: Request, deps: AppDeps): Promise<Response> {
   const body = await readJson(req)
@@ -25,6 +26,7 @@ export async function handleAnalyze(req: Request, deps: AppDeps): Promise<Respon
     )
     const candidates: Candidate[] = analysis.candidates
       .filter((c) => c.move.toLowerCase() !== 'resign')
+      .filter((c, i, list) => i === 0 || c.visits >= list[0]!.visits * MIN_CANDIDATE_VISIT_SHARE)
       .slice(0, MAX_CANDIDATES)
       .map((c, i) => ({
         ...gtpToPoint(c.move, size.value),
