@@ -34,6 +34,12 @@ describe('POST /api/count', () => {
     expect(calls[0]!.query).toMatchObject({ komi: 6.5, includeOwnership: true, maxVisits: 500 })
   })
 
+  test('서버 설정 탐색량이 있으면 그 값을 쓴다', async () => {
+    const { engine, calls } = fakeEngine({ currentPlayer: 'B', ownership: ownership() })
+    await handleRequest(post('/api/count', { boardSize: 9, moves }), { engine, visits: { count: 250 } })
+    expect(calls[0]!.query.maxVisits).toBe(250)
+  })
+
   test('둘 수 없는 수가 있으면 400', async () => {
     const { engine, calls } = fakeEngine()
     const res = await handleRequest(post('/api/count', { boardSize: 9, moves: [moves[0], { x: 0, y: 0, player: -1 }] }), { engine })

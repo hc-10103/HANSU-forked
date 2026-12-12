@@ -16,6 +16,24 @@ function pathFromEnv(value: string | undefined, fallback: string, baseDir: strin
   return isAbsolute(path) ? path : resolve(baseDir, path)
 }
 
+export interface VisitConfig {
+  analyze?: number
+  count?: number
+}
+
+function visitsFromValue(value: string | undefined): number | undefined {
+  if (!value || !/^\d+$/.test(value)) return undefined
+  const visits = Number(value)
+  return Number.isSafeInteger(visits) && visits > 0 ? visits : undefined
+}
+
+export function visitConfigFromEnv(env: Record<string, string | undefined> = process.env): VisitConfig {
+  return {
+    analyze: visitsFromValue(env.ANALYZE_VISITS),
+    count: visitsFromValue(env.COUNT_VISITS),
+  }
+}
+
 export function engineConfigFromEnv(
   env: Record<string, string | undefined> = process.env,
   baseDir = fileURLToPath(new URL('..', import.meta.url)),

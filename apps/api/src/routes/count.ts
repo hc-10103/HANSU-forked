@@ -27,7 +27,7 @@ export async function handleCount(req: Request, deps: AppDeps): Promise<Response
         boardSize: size.value,
         komi: DEFAULT_KOMI,
         moves: toGtpMoves(moves.value, size.value),
-        maxVisits: COUNT_VISITS,
+        maxVisits: deps.visits?.count ?? COUNT_VISITS,
         includeOwnership: true,
       },
       { signal: req.signal },

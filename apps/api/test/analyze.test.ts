@@ -43,6 +43,12 @@ describe('POST /api/analyze', () => {
     expect(body.candidates[0]).not.toHaveProperty('visits')
   })
 
+  test('서버 설정 탐색량이 있으면 그 값을 쓴다', async () => {
+    const { engine, calls } = fakeEngine()
+    await handleRequest(post('/api/analyze', valid), { engine, visits: { analyze: 100 } })
+    expect(calls[0]!.query.maxVisits).toBe(100)
+  })
+
   test('클라이언트가 탐색량을 보내도 무시한다', async () => {
     const { engine, calls } = fakeEngine()
     await handleRequest(post('/api/analyze', { ...valid, maxVisits: 100000 }), { engine })

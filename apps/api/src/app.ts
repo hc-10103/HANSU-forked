@@ -1,4 +1,5 @@
 import type { HealthResponse } from '@hansu/shared'
+import type { VisitConfig } from './config'
 import { error, json } from './http'
 import type { KataGoEngine } from './katago/engine'
 import { handleAnalyze } from './routes/analyze'
@@ -12,6 +13,7 @@ export interface AppDeps {
   engine: Pick<KataGoEngine, 'isRunning' | 'analyze'>
   random?: () => number
   puzzles?: PuzzleService
+  visits?: VisitConfig
 }
 
 // 테스트하기 쉽게 서버 실행(index.ts)과 분리
