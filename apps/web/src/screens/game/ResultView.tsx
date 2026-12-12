@@ -22,9 +22,14 @@ function sideLabel(color: Player, playerColor: Player | null): string {
 }
 
 function subtitleFor(state: GameState, diff: number, playerColor: Player | null): string {
-  if (state.gameEndReason === 'resign') return '기권으로 끝났어요'
+  const stone = (color: Player) => (color === 1 ? '흑' : '백')
+  if (state.gameEndReason === 'resign') {
+    if (playerColor === null && state.winner !== null) return `${stone(state.winner === 1 ? -1 : 1)}이 기권했어요`
+    return '기권으로 끝났어요'
+  }
   if (state.winner === null) return '점수가 같아요'
-  const lost = playerColor !== null && state.winner !== playerColor
+  if (playerColor === null) return `${stone(state.winner)}이 ${Math.abs(diff)}집 차이로 이겼어요`
+  const lost = state.winner !== playerColor
   return `${Math.abs(diff)}집 차이로 ${lost ? '졌어요' : '이겼어요'}`
 }
 
