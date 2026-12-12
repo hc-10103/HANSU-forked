@@ -22,6 +22,7 @@ export interface GameScreenProps {
   onRestart: () => void
   pendingRecord?: GameRecord | null
   onRecordLoaded?: () => void
+  recordPlayerColor?: 1 | -1 | null
 }
 
 export default function GameScreen({
@@ -32,6 +33,7 @@ export default function GameScreen({
   onRestart,
   pendingRecord,
   onRecordLoaded,
+  recordPlayerColor = null,
 }: GameScreenProps) {
   const { state, dispatch } = useGameContext()
   const [resultClosed, setResultClosed] = useState(false)
@@ -52,6 +54,7 @@ export default function GameScreen({
     }
   }, []) // eslint-disable-line react-hooks/exhaustive-deps
 
+  const reviewColor = playerColor ?? recordPlayerColor
   const view = state.gameOver && state.mode === 'play' && !resultClosed
     ? 'result'
     : state.mode
@@ -70,7 +73,7 @@ export default function GameScreen({
         <ReviewView
           state={state}
           analysis={reviewAnalysis}
-          playerColor={playerColor}
+          playerColor={reviewColor}
           onBack={() => dispatch({ type: 'EXIT_REVIEW' })}
           onOpenMenu={() => setMenuOpen(true)}
         />
@@ -98,7 +101,7 @@ export default function GameScreen({
             open={evalOpen}
             onClose={() => setEvalOpen(false)}
             state={state}
-            playerColor={playerColor}
+            playerColor={view === 'review' ? reviewColor : playerColor}
           />
         </>
       )}

@@ -34,6 +34,7 @@ export default function App() {
   const [gameKey, setGameKey] = useState(0)
   const [pendingRecord, setPendingRecord] = useState<GameRecord | null>(null)
   const [isRecordGame, setIsRecordGame] = useState(false)
+  const [recordPlayerColor, setRecordPlayerColor] = useState<1 | -1 | null>(null)
 
   const handleOpenSetup = useCallback((mode: SetupMode) => {
     setSetupMode(mode)
@@ -71,6 +72,7 @@ export default function App() {
 
   const handleLoadRecord = useCallback((record: GameRecord) => {
     setIsRecordGame(true)
+    setRecordPlayerColor(record.opponent === 'ai' ? (record.playerColor ?? null) : null)
     setPendingRecord(record)
     setScreen('game')
     setGameKey((k) => k + 1)
@@ -142,6 +144,7 @@ export default function App() {
             onRestart={handleRestart}
             pendingRecord={pendingRecord}
             onRecordLoaded={() => setPendingRecord(null)}
+            recordPlayerColor={isRecordGame ? recordPlayerColor : null}
           />
         </GameProvider>
       )}
