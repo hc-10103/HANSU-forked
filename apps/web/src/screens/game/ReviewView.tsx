@@ -149,7 +149,7 @@ export default function ReviewView({
     review?.better &&
     !review.better.pass
   ) {
-    boardHint = { point: { x: review.better.x, y: review.better.y } }
+    boardHint = { points: [{ x: review.better.x, y: review.better.y }] }
   }
 
   const target = nextMistake(analysis.reviews, moveIndex, total, playerColor)

@@ -33,6 +33,16 @@ describe('POST /api/analyze', () => {
     expect(body.candidates).toEqual([{ pass: false, x: 4, y: 4, rank: 1, blackWinRate: 0.5, blackLead: 0 }])
   })
 
+  test('최선 후보 탐색량의 10%가 안 되는 후보는 뺀다', async () => {
+    const { engine } = fakeEngine({
+      candidates: [candidate('E5', 0, 100), candidate('C3', 0, 9), candidate('G7', 0, 10)],
+    })
+    const body = (await (await handleRequest(post('/api/analyze', valid), { engine })).json()) as AnalyzeResponse
+    expect(body.candidates.map((c) => c.rank)).toEqual([1, 2])
+    expect(body.candidates.map((c) => (c.pass ? 'pass' : `${c.x},${c.y}`))).toEqual(['4,4', '6,2'])
+    expect(body.candidates[0]).not.toHaveProperty('visits')
+  })
+
   test('클라이언트가 탐색량을 보내도 무시한다', async () => {
     const { engine, calls } = fakeEngine()
     await handleRequest(post('/api/analyze', { ...valid, maxVisits: 100000 }), { engine })

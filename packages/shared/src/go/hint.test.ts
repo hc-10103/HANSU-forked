@@ -1,51 +1,36 @@
 import { describe, expect, test } from 'bun:test'
-import { describeHintArea, describePosition, hintArea, hintAreaSize, hintAreaTitle } from './hint'
+import type { Candidate } from '../api/analyze'
+import { describePosition, goodHintMoves } from './hint'
 
-describe('힌트 영역', () => {
-  test('판 크기별 영역 크기', () => {
-    expect(hintAreaSize(9)).toBe(3)
-    expect(hintAreaSize(13)).toBe(4)
-    expect(hintAreaSize(19)).toBe(5)
+describe('좋은 수 힌트', () => {
+  const at = (x: number, blackWinRate: number, blackLead: number, rank = 1) =>
+    ({ pass: false as const, x, y: 0, rank, blackWinRate, blackLead })
+
+  const xs = (list: Candidate[]) => list.map((c) => (c.pass ? -1 : c.x))
+
+  test('후보가 없으면 빈 목록', () => {
+    expect(goodHintMoves([], 1)).toEqual([])
   })
 
-  test('가운데 점은 그 점을 중심으로 잡는다', () => {
-    expect(hintArea(4, 4, 9)).toEqual({ x0: 3, y0: 3, x1: 5, y1: 5 })
-    expect(hintArea(9, 9, 19)).toEqual({ x0: 7, y0: 7, x1: 11, y1: 11 })
+  test('흑 차례: 최선과 거의 같은 후보만 남긴다', () => {
+    const list = [at(0, 0.6, 3), at(1, 0.56, 2), at(2, 0.54, 2.5), at(3, 0.59, 1)]
+    expect(xs(goodHintMoves(list, 1))).toEqual([0, 1])
   })
 
-  test('가장자리 점은 판 안으로 밀어 넣는다', () => {
-    expect(hintArea(0, 0, 9)).toEqual({ x0: 0, y0: 0, x1: 2, y1: 2 })
-    expect(hintArea(18, 18, 19)).toEqual({ x0: 14, y0: 14, x1: 18, y1: 18 })
-    expect(hintArea(12, 0, 13)).toEqual({ x0: 9, y0: 0, x1: 12, y1: 3 })
-  })
-})
-
-describe('힌트 방향 문구', () => {
-  test('9줄 판의 아홉 구역', () => {
-    expect(describeHintArea(0, 0, 9)).toBe('왼쪽 위')
-    expect(describeHintArea(4, 0, 9)).toBe('위쪽')
-    expect(describeHintArea(8, 0, 9)).toBe('오른쪽 위')
-    expect(describeHintArea(0, 4, 9)).toBe('왼쪽 가운데')
-    expect(describeHintArea(4, 4, 9)).toBe('가운데')
-    expect(describeHintArea(8, 4, 9)).toBe('오른쪽 가운데')
-    expect(describeHintArea(0, 8, 9)).toBe('왼쪽 아래')
-    expect(describeHintArea(4, 8, 9)).toBe('아래쪽')
-    expect(describeHintArea(6, 6, 9)).toBe('오른쪽 아래')
+  test('백 차례는 흑 기준 값을 뒤집어 비교한다', () => {
+    const list = [at(0, 0.3, -4), at(1, 0.34, -3), at(2, 0.36, -3.5), at(3, 0.31, -2)]
+    expect(xs(goodHintMoves(list, -1))).toEqual([0, 1])
   })
 
-  test('19줄 판의 화점', () => {
-    expect(describeHintArea(3, 15, 19)).toBe('왼쪽 아래')
-    expect(describeHintArea(15, 3, 19)).toBe('오른쪽 위')
+  test('경계값은 좋은 수로 친다', () => {
+    const list = [at(0, 0.5, 0), at(1, 0.45, -1.5)]
+    expect(xs(goodHintMoves(list, 1))).toEqual([0, 1])
   })
-})
 
-describe('힌트 카드 제목', () => {
-  test('받침에 맞춰 을/를을 붙인다', () => {
-    expect(hintAreaTitle(8, 8, 9)).toBe('오른쪽 아래를 살펴보세요')
-    expect(hintAreaTitle(4, 0, 9)).toBe('위쪽을 살펴보세요')
-    expect(hintAreaTitle(4, 8, 9)).toBe('아래쪽을 살펴보세요')
-    expect(hintAreaTitle(4, 4, 9)).toBe('가운데를 살펴보세요')
-    expect(hintAreaTitle(0, 4, 9)).toBe('왼쪽 가운데를 살펴보세요')
+  test('최선이 패스면 패스만, 아니면 패스 후보는 뺀다', () => {
+    const pass = { pass: true as const, rank: 1, blackWinRate: 0.5, blackLead: 0 }
+    expect(goodHintMoves([pass, at(1, 0.5, 0)], 1)).toEqual([pass])
+    expect(goodHintMoves([at(0, 0.5, 0), { ...pass, rank: 2 }], 1).map((c) => c.pass)).toEqual([false])
   })
 })
 

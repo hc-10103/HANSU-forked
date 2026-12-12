@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
-import type { Candidate } from '@hansu/shared'
+import { goodHintMoves, type Candidate } from '@hansu/shared'
 import type { GameState, Move } from '../game/types'
 import { analyzePosition, toBoardMoves, toBoardSize } from '../services/katagoApi'
 
@@ -7,11 +7,9 @@ export type HintStatus = 'closed' | 'loading' | 'ready' | 'error'
 
 export interface HintController {
   status: HintStatus
-  step: 1 | 2
-  best: Candidate | null
+  spots: Candidate[]
   error: string | null
   open: () => void
-  next: () => void
   close: () => void
   retry: () => void
 }
@@ -20,8 +18,7 @@ interface HintState {
   phase: HintStatus
   moves: readonly Move[] | null
   moveCount: number | null
-  step: 1 | 2
-  best: Candidate | null
+  spots: Candidate[]
   error: string | null
 }
 
@@ -29,8 +26,7 @@ const CLOSED_STATE: HintState = {
   phase: 'closed',
   moves: null,
   moveCount: null,
-  step: 1,
-  best: null,
+  spots: [],
   error: null,
 }
 
@@ -59,8 +55,7 @@ export function useHint(state: GameState): HintController {
       phase: 'loading',
       moves: targetMoves,
       moveCount,
-      step: 1,
-      best: null,
+      spots: [],
       error: null,
     })
 
@@ -78,8 +73,7 @@ export function useHint(state: GameState): HintController {
           phase: 'ready',
           moves: targetMoves,
           moveCount,
-          step: 1,
-          best: res.candidates[0] ?? null,
+          spots: goodHintMoves(res.candidates, res.toPlay),
           error: null,
         })
       })
@@ -89,8 +83,7 @@ export function useHint(state: GameState): HintController {
           phase: 'error',
           moves: targetMoves,
           moveCount,
-          step: 1,
-          best: null,
+          spots: [],
           error: err instanceof Error ? err.message : String(err),
         })
       })
@@ -103,12 +96,6 @@ export function useHint(state: GameState): HintController {
     setHint(CLOSED_STATE)
   }, [])
 
-  const next = useCallback(() => {
-    setHint((prev) =>
-      prev.phase === 'ready' && prev.step === 1 ? { ...prev, step: 2 } : prev,
-    )
-  }, [])
-
   const active =
     hint.phase !== 'closed' &&
     hint.moves === state.moves &&
@@ -116,11 +103,9 @@ export function useHint(state: GameState): HintController {
 
   return {
     status: active ? hint.phase : 'closed',
-    step: active ? hint.step : 1,
-    best: active ? hint.best : null,
+    spots: active ? hint.spots : [],
     error: active ? hint.error : null,
     open,
-    next,
     close,
     retry: open,
   }
