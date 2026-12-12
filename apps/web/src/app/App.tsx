@@ -5,10 +5,11 @@ import StartScreen from '../screens/StartScreen'
 import SetupScreen, { type AiLevel } from '../screens/SetupScreen'
 import RecordsScreen from '../screens/RecordsScreen'
 import PuzzleScreen from '../screens/PuzzleScreen'
+import TutorialScreen from '../screens/TutorialScreen'
 import GameScreen from '../screens/GameScreen'
 import styles from './App.module.css'
 
-type Screen = 'start' | 'setup' | 'game' | 'records' | 'puzzle'
+type Screen = 'start' | 'setup' | 'game' | 'records' | 'puzzle' | 'tutorial'
 type SetupMode = 'ai' | 'friend'
 type AiMode = 'none' | 'black' | 'white' | 'katago-black' | 'katago-white'
 
@@ -100,6 +101,7 @@ export default function App() {
           onPlayAi={() => handleOpenSetup('ai')}
           onPlayFriend={() => handleOpenSetup('friend')}
           onPuzzle={() => setScreen('puzzle')}
+          onTutorial={() => setScreen('tutorial')}
           onRecords={() => setScreen('records')}
         />
       )}
@@ -118,6 +120,12 @@ export default function App() {
       )}
       {screen === 'puzzle' && (
         <PuzzleScreen onBack={handleBackToStart} />
+      )}
+      {screen === 'tutorial' && (
+        <TutorialScreen
+          onBack={handleBackToStart}
+          onPlayAi={() => handleOpenSetup('ai')}
+        />
       )}
       {screen === 'game' && (
         <GameProvider
