@@ -8,6 +8,7 @@ interface StartScreenProps {
   onPlayAi: () => void
   onPlayFriend: () => void
   onPuzzle: () => void
+  onTutorial: () => void
   onRecords: () => void
 }
 
@@ -67,6 +68,7 @@ export default function StartScreen({
   onPlayAi,
   onPlayFriend,
   onPuzzle,
+  onTutorial,
   onRecords,
 }: StartScreenProps) {
   return (
@@ -86,6 +88,9 @@ export default function StartScreen({
         </button>
         <button type="button" className={`${ui.btn} ${ui.btnBamboo}`} onClick={onPuzzle}>
           사활 문제 풀기
+        </button>
+        <button type="button" className={`${ui.btn} ${ui.btnPaper}`} onClick={onTutorial}>
+          바둑 배우기
         </button>
         <div className={styles.subActions}>
           <button type="button" className={`${ui.btnText} ${styles.linkBtn}`} onClick={onPlayFriend}>

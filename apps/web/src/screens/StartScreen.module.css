@@ -71,6 +71,7 @@
     height: auto;
   }
   .heroArea {
+    min-height: 120px;
     padding: 8px 24px;
   }
   .sheet {

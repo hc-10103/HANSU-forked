@@ -25,6 +25,7 @@ interface PuzzleBoardProps {
   mood: 'correct' | 'wrong' | null
   hintArea: { x: number; y: number } | null
   answer: { x: number; y: number } | null
+  marks?: { x: number; y: number }[]
   interactive: boolean
   onPlay: (x: number, y: number) => void
 }
@@ -82,6 +83,7 @@ export default function PuzzleBoard({
   mood,
   hintArea,
   answer,
+  marks,
   interactive,
   onPlay,
 }: PuzzleBoardProps) {
@@ -322,6 +324,22 @@ export default function PuzzleBoard({
             fillOpacity="0.28"
             pointerEvents="none"
           />
+        )}
+
+        {marks?.map((m) =>
+          isInView(m.x, m.y, view) && (board[m.y]?.[m.x] ?? 0) === 0 ? (
+            <circle
+              key={`mark-${m.x}-${m.y}`}
+              cx={toPx(m.x)}
+              cy={toPy(m.y)}
+              r={STONE_R * 0.45}
+              fill="#9cc285"
+              fillOpacity={0.55}
+              stroke="#3f6b3a"
+              strokeWidth={2}
+              pointerEvents="none"
+            />
+          ) : null,
         )}
 
         {interactive &&
