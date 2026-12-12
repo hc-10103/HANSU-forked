@@ -21,7 +21,7 @@ export async function handleAnalyze(req: Request, deps: AppDeps): Promise<Respon
 
   try {
     const analysis = await deps.engine.analyze(
-      { boardSize: size.value, komi: DEFAULT_KOMI, moves: toGtpMoves(moves.value, size.value), maxVisits: ANALYZE_VISITS },
+      { boardSize: size.value, komi: DEFAULT_KOMI, moves: toGtpMoves(moves.value, size.value), maxVisits: deps.visits?.analyze ?? ANALYZE_VISITS },
       { signal: req.signal },
     )
     const candidates: Candidate[] = analysis.candidates
