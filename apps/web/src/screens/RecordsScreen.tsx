@@ -1,4 +1,5 @@
 import { useState, useCallback } from 'react'
+import { AI_LEVEL_LABELS } from '@hansu/shared'
 import type { GameRecord } from '../game/types'
 import { loadRecords, deleteRecord } from '../services/gameRecords'
 import ui from '../components/ui/ui.module.css'
@@ -6,15 +7,45 @@ import TopBar from '../components/ui/TopBar'
 import FaceStone from '../components/ui/FaceStone'
 import styles from './RecordsScreen.module.css'
 
-/** Turns SGF-style results (B+0.5, W+Resign) into Korean; anything else is shown as is. */
-function describeResult(result: string): { text: string; blackWon: boolean } {
-  const match = /^([BW])\+(.+)$/.exec(result)
-  if (!match) return { text: result, blackWon: result.startsWith('흑') }
-  const blackWon = match[1] === 'B'
-  const side = blackWon ? '흑' : '백'
-  const margin = match[2]
-  const text = /^r/i.test(margin) ? `${side} 기권승` : `${side} ${margin}집 승`
-  return { text, blackWon }
+interface RecordSummary {
+  title: string
+  who: string | null
+  stone: 'black' | 'white'
+  mood: 'happy' | 'sad' | 'basic'
+}
+
+function summarize(rec: GameRecord): RecordSummary {
+  const match = /^([BW])\+(.+)$/.exec(rec.result)
+  const winner = match ? (match[1] === 'B' ? 1 : -1) : null
+  const resign = match ? /^r/i.test(match[2]) : false
+  const margin = match && !resign ? match[2] : null
+
+  if (rec.opponent === 'ai' && rec.playerColor) {
+    const who = `${rec.aiLevel ? `AI ${AI_LEVEL_LABELS[rec.aiLevel]}과` : 'AI와'} · 나는 ${rec.playerColor === 1 ? '흑' : '백'}`
+    const stone = rec.playerColor === 1 ? 'black' : 'white'
+    if (winner === null) {
+      return { title: rec.result === 'Draw' ? '비겼어요' : '끝나지 않은 대국', who, stone, mood: 'basic' }
+    }
+    const won = winner === rec.playerColor
+    const detail = resign ? (won ? 'AI 기권' : '기권') : `${margin}집 차이`
+    return { title: `${won ? '이겼어요' : '졌어요'} · ${detail}`, who, stone, mood: won ? 'happy' : 'sad' }
+  }
+
+  const who = rec.opponent === 'friend' ? '친구와' : null
+  if (winner === null) {
+    return { title: rec.result === 'Draw' ? '무승부' : '끝나지 않은 대국', who, stone: 'black', mood: 'basic' }
+  }
+  const side = winner === 1 ? '흑' : '백'
+  return {
+    title: resign ? `${side} 기권승` : `${side} ${margin}집 승`,
+    who,
+    stone: winner === 1 ? 'black' : 'white',
+    mood: 'happy',
+  }
+}
+
+function shortDate(date: string): string {
+  return date.replace(/:\d{2}$/, '')
 }
 
 interface RecordsScreenProps {
@@ -46,27 +77,21 @@ export default function RecordsScreen({ onBack, onOpen }: RecordsScreenProps) {
       ) : (
         <div className={styles.list}>
           {records.map((rec) => {
-            const { text: resultText, blackWon } = describeResult(rec.result)
+            const summary = summarize(rec)
+            const meta = [summary.who, `${rec.size}줄`, `${rec.moves.length}수`].filter(Boolean).join(' · ')
             return (
               <div key={rec.id} className={`${ui.card} ${styles.item}`}>
                 <button
                   type="button"
                   className={styles.openBtn}
                   onClick={() => onOpen(rec)}
-                  aria-label={`${rec.date} ${rec.size}줄 대국 열기`}
+                  aria-label={`${summary.title}, ${meta}, ${shortDate(rec.date)} 대국 열기`}
                 >
-                  <FaceStone
-                    size={36}
-                    color={blackWon ? 'black' : 'white'}
-                    mood={blackWon ? 'happy' : 'basic'}
-                  />
+                  <FaceStone size={36} color={summary.stone} mood={summary.mood} />
                   <span className={styles.info}>
-                    <span className={styles.title}>
-                      {rec.size}줄 · {rec.date}
-                    </span>
-                    <span className={styles.meta}>
-                      {resultText} · {rec.moves.length}수
-                    </span>
+                    <span className={styles.title}>{summary.title}</span>
+                    <span className={styles.meta}>{meta}</span>
+                    <span className={styles.date}>{shortDate(rec.date)}</span>
                   </span>
                 </button>
                 <button
