@@ -1,3 +1,4 @@
+import type { AiLevel } from '@hansu/shared'
 export type Stone = 0 | 1 | -1 // 0=empty, 1=black, -1=white
 export type Board = Stone[][]
 export type Player = 1 | -1
@@ -18,6 +19,9 @@ export interface GameRecord {
   moves: Move[]
   result: string
   komi: number
+  opponent?: 'friend' | 'ai'
+  playerColor?: Player
+  aiLevel?: AiLevel
 }
 
 export interface GameState {

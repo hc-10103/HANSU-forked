@@ -40,7 +40,7 @@ export default function GameScreen({
 
   useGameAI(state, dispatch, aiLevel)
   useCount(state, dispatch)
-  useGameAutoSave(state)
+  useGameAutoSave(state, aiLevel)
   const reviewAnalysis = useReviewAnalysis(state)
 
   useEffect(() => {

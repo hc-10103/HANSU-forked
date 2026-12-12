@@ -50,6 +50,12 @@
   white-space: nowrap;
 }
 
+.date {
+  font-size: 11px;
+  color: var(--ink-muted);
+  opacity: 0.8;
+}
+
 .delBtn {
   flex-shrink: 0;
   padding: 0 8px;
